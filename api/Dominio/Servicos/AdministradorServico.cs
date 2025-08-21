@@ -5,14 +5,9 @@ using MinimalApi.Dominio.Interfaces;
 
 namespace MinimalApi.Dominio.Servicos;
 
-public class AdministradorServico : IAdministradorServico
+public class AdministradorServico(DbContexto contexto) : IAdministradorServico
 {
-    private readonly DbContexto _contexto;
-
-    public AdministradorServico(DbContexto contexto)
-    {
-        _contexto = contexto;
-    }
+    private readonly DbContexto _contexto = contexto;
 
     public Administrador? BuscaPorId(int id)
     {
